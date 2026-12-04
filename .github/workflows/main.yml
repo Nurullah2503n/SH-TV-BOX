@@ -25,6 +25,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Android SDK Lisanslarını Onayla
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root="$ANDROID_HOME" --licenses || true
+
       - name: Android SDK Kurulumu
         uses: android-actions/setup-android@v3
 
