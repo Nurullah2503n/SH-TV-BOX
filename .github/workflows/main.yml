@@ -1,0 +1,56 @@
+name: SH TV BOX APK Build
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu İndir (Checkout)
+        uses: actions/checkout@v4
+
+      - name: JDK 17 Kurulumu
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Android SDK Kurulumu
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle Kurulumu ve Önbellek
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Debug APK Derle
+        run: gradle assembleDebug --stacktrace
+
+      - name: APK Dosyasını Yeniden Adlandır
+        run: |
+          mkdir -p release-apk
+          cp app/build/outputs/apk/debug/*.apk release-apk/SH-TV-BOX-v15.0.apk
+
+      - name: APK Dosyasını Artifact Olarak Yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: SH-TV-BOX-APK
+          path: release-apk/SH-TV-BOX-v15.0.apk
+
+      - name: GitHub Release Oluştur ve APK Ekle
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v15.0-${{ github.run_number }}
+          name: SH TV BOX v15.0 (Build #${{ github.run_number }})
+          files: release-apk/SH-TV-BOX-v15.0.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
