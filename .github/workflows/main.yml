@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Depoyu İndir (Checkout)
+      - name: Depoyu Indir (Checkout)
         uses: actions/checkout@v4
 
       - name: JDK 17 Kurulumu
@@ -25,32 +25,24 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Android SDK Lisanslarını Onayla
-        run: |
-          mkdir -p "$ANDROID_HOME/licenses"
-          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root="$ANDROID_HOME" --licenses || true
-
-      - name: Android SDK Kurulumu
-        uses: android-actions/setup-android@v3
-
-      - name: Gradle Kurulumu ve Önbellek
+      - name: Gradle Kurulumu ve Onbellek
         uses: gradle/actions/setup-gradle@v3
 
       - name: Debug APK Derle
         run: gradle assembleDebug --stacktrace
 
-      - name: APK Dosyasını Yeniden Adlandır
+      - name: APK Dosyasini Yeniden Adlandir
         run: |
           mkdir -p release-apk
           cp app/build/outputs/apk/debug/*.apk release-apk/SH-TV-BOX-v15.0.apk
 
-      - name: APK Dosyasını Artifact Olarak Yükle
+      - name: APK Dosyasini Artifact Olarak Yukle
         uses: actions/upload-artifact@v4
         with:
           name: SH-TV-BOX-APK
           path: release-apk/SH-TV-BOX-v15.0.apk
 
-      - name: GitHub Release Oluştur ve APK Ekle
+      - name: GitHub Release Olustur ve APK Ekle
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
