@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.SHTVBox" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/accent_cyan</item>
+        <item name="colorPrimaryDark">@color/bg_primary</item>
+        <item name="colorAccent">@color/accent_pink</item>
+        <item name="android:windowBackground">@color/bg_primary</item>
+    </style>
+
+    <style name="Theme.SHTVBox.Splash" parent="Theme.SHTVBox">
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">SH TV BOX</string>
+    <string name="menu_live_tv">Canlı TV</string>
+    <string name="menu_series">Diziler</string>
+    <string name="menu_movies">Filmler</string>
+    <string name="loading">Yükleniyor...</string>
+</resources>
